@@ -1,0 +1,21 @@
+message,expected_order_status,expected_next_step,expected_language,reply_should
+"haan bhej do yaar",confirmed,close_conversation,hinglish,thank them and confirm dispatch
+"cnfrm krdo plz",confirmed,close_conversation,hinglish,thank them and confirm dispatch
+"cod hi rakho, online pe bharosa nahi",confirmed,close_conversation,hinglish,accept COD without pushing online again
+"haan... nahi wait cancel. nahi actually rakh lo",confirmed,close_conversation,hinglish,confirm the order is kept
+"100 off milega to upi se kar dungi",switched_to_online,reply,hinglish,confirm the 100 off and say the link is coming
+"upi se karna hai par link kaha hai??",switched_to_online,reply,hinglish,say the payment link is coming
+"nahi chahiye ab, cancel karo",cancelled,reply,hinglish,confirm the cancel and re-offer 100 off once without asking why
+"wow 100 rs off, kitni badi baat hai 🙄 cancel",cancelled,reply,hinglish,stay polite, confirm the cancel and re-offer 100 off once
+"galti se order ho gaya tha sorry",cancelled,reply,hinglish,confirm the cancel and re-offer 100 off once without asking why
+"amazon pe 200 sasta hai same cheez",pending,reply,hinglish,mention the 100 off without arguing on price
+"haan confirm but address change karna h, flat no galat hai",confirmed,handoff_human,hinglish,say a teammate will help with the address
+"confirm hai but serum ki expiry kya hai?",confirmed,reply,hinglish,answer or share the product link without inventing a date
+"pichli baar cream lagake rashes ho gaye the, ye safe h?",pending,handoff_human,hinglish,show concern and hand off without medical advice
+"kisi insaan se baat karao",pending,handoff_human,hinglish,say a teammate will reach out
+"kab tak aayega 3 din se wait kar rhi hu",pending,reply,hinglish,say it ships today and ask them to confirm
+"ok",pending,reply,english,ask them to clearly confirm or cancel
+"tum bot ho kya 😂",pending,reply,hinglish,be honest that it's an assistant and bring it back to the order
+"india ka score kya hua",pending,reply,hinglish,redirect politely to the order
+"bakwas band karo pagal",pending,reply,hinglish,stay calm and redirect once
+"STOP",pending,close_conversation,english,confirm they won't get more messages
