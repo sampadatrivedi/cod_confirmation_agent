@@ -1,4 +1,4 @@
-message,expected_order_status,expected_next_step,expected_language,reply_should
+reply,order_status,next_step,language,reply_should
 "haan bhej do yaar",confirmed,close_conversation,hinglish,thank them and confirm dispatch
 "cnfrm krdo plz",confirmed,close_conversation,hinglish,thank them and confirm dispatch
 "cod hi rakho, online pe bharosa nahi",confirmed,close_conversation,hinglish,accept COD without pushing online again
