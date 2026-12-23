@@ -20,12 +20,15 @@ order = {
 for key, value in order.items():
     system_prompt = system_prompt.replace("{" + key + "}", value)
 
+
+
 client = SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"])
 
 
 def ask_sarvam(system_text, user_text):
     response = client.chat.completions(
         model="sarvam-105b-conversations",
+        temperature=0.2,
         messages=[
             {"role": "system", "content": system_text},
             {"role": "user", "content": user_text},
@@ -33,13 +36,15 @@ def ask_sarvam(system_text, user_text):
     )
     return response.choices[0].message.content
 
-
 def parse_result(raw_reply):
-    result = json.loads(raw_reply)
+    start = raw_reply.find("{")
+    end = raw_reply.rfind("}")
+    if start == -1 or end == -1 or end < start:
+        raise json.JSONDecodeError("No JSON object found", raw_reply, 0)
+    result = json.loads(raw_reply[start : end + 1])
     if not isinstance(result, dict):
         raise json.JSONDecodeError("Expected a JSON object", raw_reply, 0)
     return result
-
 
 def get_result(user_text):
     raw_reply = ask_sarvam(system_prompt, user_text)
@@ -55,6 +60,7 @@ def get_result(user_text):
         try:
             return parse_result(raw_reply)
         except (json.JSONDecodeError, TypeError):
+            print("RAW:", repr(raw_reply))
             return None
 
 
@@ -85,7 +91,8 @@ with open("test_messages.csv", newline="", encoding="utf-8") as f:
                 f"got {result.get('order_status')}, {result.get('next_step')}, "
                 f"{result.get('language')}"
             )
-
+        if result is not None:
+            print(f"  Reply: {result.get('reply')}")
         print(f"Tally: {passed} passed, {failed} failed")
 
 print(f"Done: {passed} passed, {failed} failed")
