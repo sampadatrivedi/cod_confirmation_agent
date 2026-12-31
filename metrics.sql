@@ -5,6 +5,7 @@ SELECT
     run_id,
     COUNT(*) AS total_cases,
     SUM(passed) AS passed_cases,
+    ROUND(AVG(json_valid) * 100, 1) AS json_valid_pct,
     ROUND(AVG(passed) * 100, 1) AS pass_rate_pct
 FROM eval_results
 GROUP BY run_id;
@@ -16,9 +17,10 @@ SELECT
     run_id,
     COUNT(*) AS total_cases,
     SUM(passed) AS passed_cases,
+    ROUND(AVG(json_valid) * 100, 1) AS json_valid_pct,
     ROUND(AVG(passed) * 100, 1) AS pass_rate_pct
 FROM eval_results
-GROUP BY expected_language;
+GROUP BY run_id, expected_language;
 
 -- 3. Inspect failed cases
 
